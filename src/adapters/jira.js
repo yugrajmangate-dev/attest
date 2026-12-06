@@ -27,6 +27,27 @@ export function pullRequestsFromDevStatus(devStatus) {
   );
 }
 
+// The same pull request can arrive from the development panel and from CI
+// (web trigger). Merge by id: union of approvers, a known author and build wins.
+export function mergePullRequests(lists) {
+  const byId = new Map();
+  for (const pr of lists.flat()) {
+    const prev = byId.get(pr.id);
+    if (!prev) {
+      byId.set(pr.id, { ...pr, approvers: pr.approvers || [] });
+      continue;
+    }
+    byId.set(pr.id, {
+      ...prev,
+      ...pr,
+      author: prev.author && prev.author !== 'unknown' ? prev.author : pr.author,
+      approvers: [...new Set([...prev.approvers, ...(pr.approvers || [])])],
+      buildStatus: pr.buildStatus || prev.buildStatus || null,
+    });
+  }
+  return [...byId.values()];
+}
+
 export function toWorkItem({ issue, remoteLinks = [], devStatus = null, evidence = null }) {
   const fields = issue.fields || {};
   const labels = fields.labels || [];
@@ -36,10 +57,10 @@ export function toWorkItem({ issue, remoteLinks = [], devStatus = null, evidence
     .filter((l) => /confluence/i.test(l.application?.type || '') || /\/wiki\//.test(l.object?.url || ''))
     .map((l) => ({ title: l.object?.title || 'Linked page', url: l.object?.url }));
 
-  const pullRequests = [
-    ...pullRequestsFromDevStatus(devStatus),
-    ...((evidence && evidence.pullRequests) || []),
-  ];
+  const pullRequests = mergePullRequests([
+    pullRequestsFromDevStatus(devStatus),
+    (evidence && evidence.pullRequests) || [],
+  ]);
 
   return {
     key: issue.key,

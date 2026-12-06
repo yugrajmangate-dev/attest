@@ -5,7 +5,21 @@
   "type": "module",
   "description": "Attest: compliance-evidence Rovo agent for Jira and Confluence (Codegeist 2026)",
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test test/",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "forge lint",
+    "validate": "node scripts/validate-manifest.mjs"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@forge/api": "^8.5.1",
+    "@forge/bridge": "^7.4.0",
+    "@forge/react": "^12.6.0",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "typescript": "^5.9.3"
+  }
 }

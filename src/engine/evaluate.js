@@ -36,7 +36,7 @@ export function evaluateItem(raw) {
   const passedCount = checks.filter((c) => c.passed).length;
   const score = checks.length === 0 ? 100 : Math.round((passedCount / checks.length) * 100);
   const status = score === 100 ? 'ready' : score >= 60 ? 'gaps' : 'blocked';
-  return { key: item.key, score, status, checks };
+  return { key: item.key, summary: item.summary, score, status, checks };
 }
 
 // Summarize many work items, e.g. a release or sprint.
