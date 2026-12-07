@@ -22,3 +22,10 @@
 - 2026-12-07: Jira search uses `POST /rest/api/3/search/jql` (the old `/search` endpoints were retired). Confluence pages use v2 `POST /wiki/api/v2/pages`; titles are unique per space, so a same-day rerun appends the time.
 - Known limit: evidence updates are read-modify-write on one issue property, so two simultaneous writers could drop an update. Fine for the demo; production would use per-entry properties or Forge storage with retries.
 - Forge CLI usage analytics set to off. The CLI warns that it supports Node 22/24 (this Mac has 26); if deploy misbehaves, run forge commands with Node 24.
+
+## Forge platform as of 2026-12-08 (from developer.atlassian.com)
+- Every new app must belong to a Developer Space; `forge register -s <id>` (list with `forge developer-spaces list`). Creating one needs only a name; the creator accepts responsibility for usage charges.
+- Pricing: free allowance per app per month (200,000 GB-seconds of functions, 0.1 GB KVS reads and writes, 1 GB logs, 1 SQL compute hour; the Forge LLM API and containers have no free allowance). Usage counts in every environment, development included. Within the allowance no payment is needed; charges need a valid payment method, and without one an over-limit space only gets its apps disabled after 14 days. Rovo usage is paid from the customer site's Rovo allowance, not by the developer. Attest uses no Forge LLM, KVS or SQL, only Jira/Confluence REST and function compute, so it stays at $0.
+- Developer site: `forge site provision` (or `forge install --demo-site`) creates a demo site with enterprise Jira, Confluence, JSM and Rovo plus seeded data, active 90 days, one per developer. go.atlassian.com/cloud-dev is the older option. The demo site solves Rovo access.
+- `forge login` now uses a scoped API token ("Create API token with scopes", app "Forge").
+- Runtime: the docs list `nodejs26.x` as recommended, but the installed CLI 16.0.0 (manifest schema 13.9.1) accepts only nodejs20/22/24.x, so the manifest stays on `nodejs24.x`. Revisit after a CLI update.
