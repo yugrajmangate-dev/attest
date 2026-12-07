@@ -2,7 +2,9 @@ modules:
   rovo:agent:
     - key: attest-agent
       name: Attest
-      description: Checks Jira work items and releases for audit evidence (reviews, tests, approvals, rollback plans) and drafts Confluence evidence pages mapped to SOC 2, ISO 27001 and HIPAA.
+      description: Checks Jira work items and releases for audit evidence (reviews,
+        tests, approvals, rollback plans) and drafts Confluence evidence pages
+        mapped to SOC 2, ISO 27001 and HIPAA.
       prompt: |
         You are Attest, an audit-readiness assistant for software teams in regulated industries such as fintech, payments and healthtech. You help engineers and compliance leads find missing change-management evidence before an audit, and you document the evidence that exists.
 
@@ -41,18 +43,23 @@ modules:
       name: Check work item evidence
       function: check-item-fn
       actionVerb: GET
-      description: Checks one Jira work item against change-management controls (SOC 2, ISO 27001, HIPAA) and returns its readiness score, the evidence found, and what is missing with fixes.
+      description: Checks one Jira work item against change-management controls (SOC
+        2, ISO 27001, HIPAA) and returns its readiness score, the evidence
+        found, and what is missing with fixes.
       inputs:
         issueKey:
           title: Work item key
           type: string
           required: false
-          description: The Jira work item key, for example PAY-101. Leave empty to use the work item the user is viewing.
+          description: The Jira work item key, for example PAY-101. Leave empty to use the
+            work item the user is viewing.
     - key: check-release
       name: Check release evidence
       function: check-release-fn
       actionVerb: GET
-      description: Checks every work item in a release (project key and fix version) or a JQL query, and returns average readiness, how many items are ready, and each gap with its fix.
+      description: Checks every work item in a release (project key and fix version)
+        or a JQL query, and returns average readiness, how many items are ready,
+        and each gap with its fix.
       inputs:
         projectKey:
           title: Project key
@@ -68,12 +75,15 @@ modules:
           title: JQL query
           type: string
           required: false
-          description: JQL that selects the work items, used instead of project key and fix version.
+          description: JQL that selects the work items, used instead of project key and
+            fix version.
     - key: draft-evidence-page
       name: Draft audit evidence page
       function: draft-page-fn
       actionVerb: CREATE
-      description: Creates a Confluence page that documents the audit evidence for work items or a release, with a control-by-control table for SOC 2, ISO 27001 and HIPAA.
+      description: Creates a Confluence page that documents the audit evidence for
+        work items or a release, with a control-by-control table for SOC 2, ISO
+        27001 and HIPAA.
       inputs:
         spaceKey:
           title: Confluence space key
@@ -84,7 +94,8 @@ modules:
           title: Work item keys
           type: string
           required: false
-          description: Comma-separated work item keys. Leave empty to use a release or the work item in view.
+          description: Comma-separated work item keys. Leave empty to use a release or the
+            work item in view.
         projectKey:
           title: Project key
           type: string
@@ -137,4 +148,4 @@ permissions:
 app:
   runtime:
     name: nodejs24.x
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/f4afb9ab-c28b-492f-a1c9-46bb0230adf4
