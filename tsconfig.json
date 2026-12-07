@@ -5,10 +5,10 @@
     "moduleResolution": "Bundler",
     "jsx": "react",
     "allowJs": true,
-    "checkJs": true,
+    "checkJs": false,
     "noEmit": true,
     "strict": false,
     "skipLibCheck": true
   },
-  "include": ["src/frontend"]
+  "include": ["src"]
 }

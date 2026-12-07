@@ -146,6 +146,14 @@ permissions:
     - read:space:confluence
     - write:page:confluence
 app:
+  rovo:
+    tag: attest
+    description: Checks Jira work items and releases for audit evidence and drafts Confluence evidence pages
+    keywords:
+      - audit-evidence
+      - compliance
+      - soc2
+      - change-management
   runtime:
     name: nodejs24.x
   id: ari:cloud:ecosystem::app/f4afb9ab-c28b-492f-a1c9-46bb0230adf4
