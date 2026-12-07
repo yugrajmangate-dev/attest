@@ -29,3 +29,10 @@
 - Developer site: `forge site provision` (or `forge install --demo-site`) creates a demo site with enterprise Jira, Confluence, JSM and Rovo plus seeded data, active 90 days, one per developer. go.atlassian.com/cloud-dev is the older option. The demo site solves Rovo access.
 - `forge login` now uses a scoped API token ("Create API token with scopes", app "Forge").
 - Runtime: the docs list `nodejs26.x` as recommended, but the installed CLI 16.0.0 (manifest schema 13.9.1) accepts only nodejs20/22/24.x, so the manifest stays on `nodejs24.x`. Revisit after a CLI update.
+
+## First deploy, 2026-12-08: lessons
+- `forge lint` (run by `forge deploy`) type-checks every file through the project's tsconfig.json with typescript-eslint, so tsconfig.json must include all of `src`. The strict panel check moved to tsconfig.frontend.json.
+- `app.rovo` (tag, description up to 100 chars, keywords up to 50 chars in total) is required for apps with rovo:skill from Jan 5, 2027. The offline validator in CLI 16.0.0 rejects it, but the server accepts it and deploys work, so `npm run validate` is now `forge lint`.
+- `forge site provision` reported "temporarily unavailable" but had created the site; running it again printed the existing site.
+- Cross-product scopes need one install per product: `forge install -p Jira` and `-p Confluence`. With both installed, Rovo shows the agent twice.
+- Signing in to the demo site uses the same Atlassian session as the developer console (no password).
