@@ -14,12 +14,17 @@ Submit by Tue Dec 22 (deadline Wed Dec 23, 1:30 AM IST).
 - 2026-12-08: verified on the real site: Rovo lists the Attest agent with its conversation starters; "Is work item CLSD-1 ready for audit?" ran the check-item action against Jira and answered with verdict, score, gap, fix and controls; the "Audit evidence" issue panel on CLSD-1 shows the same result and the sign-off buttons; no errors in `forge logs`.
 - Checks 2026-12-08: 28 tests pass, `npm run typecheck` clean, `npm run validate` (now `forge lint`) reports no issues.
 
+- 2026-12-08: demo data on the site: project PAY, release 2.4.0, PAY-1 to PAY-5 (one per verdict), Confluence space COMP with the design page; pull request evidence sent through the CI web trigger (token in the encrypted variable ATTEST_CI_TOKEN; URL and token in the git-ignored .env).
+- 2026-12-08: verified live: release check (69%, 2 of 5 ready), draft-evidence-page with Rovo's confirmation step (page "Audit evidence: PAY 2.4.0 (2026-12-08)" in COMP renders correctly), sign-off button (PAY-1 to 100%, then reset for the video), web trigger rejects a wrong token (401) and unknown keys (404).
+- 2026-12-08: fixed: release-approval evidence listed every sign-off; now only release approvers (test added, 29 pass). Deployed to development.
+- 2026-12-08: README, docs/VIDEO_SCRIPT.md, docs/SUBMISSION.md, docs/ci/attest-evidence.yml (GitHub Actions example, YAML and payload checked locally), LICENSE.
+
 ## Open issues
-- Rovo lists "Attest" twice (one per installation, Jira and Confluence). Find out whether the Confluence install is needed for the Confluence API calls or whether the production install shows one agent.
+- Production deploy and the judges' installation link wait for the entrant's OK (the production deploy was held by the permission settings). Sharing needs the developer console's distribution form.
+- Rovo lists "Attest" twice (one per installation, Jira and Confluence; purple icon is the one tested). After the page was drafted, Rovo showed "Something went wrong" below a complete answer; nothing in `forge logs`, so it is on Rovo's side. Recheck before recording.
+- The rovo:skill is deployed but Rovo does not show skills separately yet; the agent prompt carries the same rules.
 - Forge CLI 16.0.0 on Node 26 works but is outside its supported range; 16.1.0 is available.
 
-## Next (me)
-1. Check the rovo:skill in Rovo and the draft-evidence-page action end to end (needs a Confluence space).
-2. `forge variables set --encrypt ATTEST_CI_TOKEN`, plus a GitHub Actions example that posts PR and build evidence to the web trigger.
-3. Demo data seeding script: project PAY, release 2.4.0, 4–5 work items with mixed evidence, Confluence space COMP.
-4. Demo video script (under 5 min), Devpost text, installation link for judges.
+## Next
+1. Entrant: OK to deploy to production and enable sharing; then record the video (script ready) and upload to YouTube.
+2. Me: fill the Devpost form from docs/SUBMISSION.md once the links exist; push the repository if the entrant wants it public.
