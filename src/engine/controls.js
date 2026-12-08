@@ -46,7 +46,7 @@ export const REQUIREMENTS = [
     controls: ['SOC2 CC8.1', 'ISO27001 A.8.32'],
     appliesTo: (item) => item.environment === 'production',
     check: (item) => item.approvals.some((a) => a.role === 'release-approver'),
-    evidence: (item) => item.approvals.map((a) => `${a.by} (${a.role})`).join(', ') || 'none',
+    evidence: (item) => item.approvals.filter((a) => a.role === 'release-approver').map((a) => a.by).join(', '),
     fix: 'Ask a release approver to approve this change before it ships.',
   },
   {

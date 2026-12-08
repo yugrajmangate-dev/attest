@@ -1,0 +1,62 @@
+# GitHub Actions example: send pull request reviews and test results to Attest.
+# Copy to .github/workflows/attest-evidence.yml in the repository of the service.
+#
+# Repository secrets:
+#   ATTEST_WEBTRIGGER_URL  from: forge webtrigger create -f ci-evidence -s <site>.atlassian.net -p jira
+#   ATTEST_CI_TOKEN        the value stored with: forge variables set --encrypt ATTEST_CI_TOKEN
+#
+# The Jira work item key is read from the pull request title or branch name, e.g. "PAY-1 Partial refunds".
+name: Attest evidence
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  test-and-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tests
+        id: tests
+        continue-on-error: true
+        run: npm ci && npm test
+
+      - name: Send evidence to Attest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ATTEST_WEBTRIGGER_URL: ${{ secrets.ATTEST_WEBTRIGGER_URL }}
+          ATTEST_CI_TOKEN: ${{ secrets.ATTEST_CI_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+        run: |
+          KEY=$(printf '%s %s' "$PR_TITLE" "$HEAD_REF" | grep -oE '[A-Z][A-Z0-9]+-[0-9]+' | head -1 || true)
+          if [ -z "$KEY" ]; then echo "No Jira work item key in the title or branch; nothing to send."; exit 0; fi
+          APPROVERS=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/reviews" --jq '[.[] | select(.state == "APPROVED") | .user.login] | unique')
+          if [ "$TEST_OUTCOME" = "success" ]; then BUILD=SUCCESSFUL; else BUILD=FAILED; fi
+          jq -n \
+            --arg key "$KEY" \
+            --arg id "$GITHUB_REPOSITORY#$PR_NUMBER" \
+            --arg url "https://github.com/$GITHUB_REPOSITORY/pull/$PR_NUMBER" \
+            --arg author "$AUTHOR" \
+            --argjson approvers "$APPROVERS" \
+            --arg build "$BUILD" \
+            '{issueKey: $key, pullRequest: {id: $id, url: $url, author: $author, approvers: $approvers, buildStatus: $build}}' \
+          | curl -fsS -X POST "$ATTEST_WEBTRIGGER_URL" \
+              -H "Authorization: Bearer $ATTEST_CI_TOKEN" \
+              -H "Content-Type: application/json" \
+              --data-binary @-
+
+      - name: Fail the job if tests failed
+        if: steps.tests.outcome != 'success'
+        run: exit 1

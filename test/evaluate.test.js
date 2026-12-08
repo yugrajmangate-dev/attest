@@ -59,3 +59,9 @@ test('release summary lists every gap with its fix', () => {
   assert.ok(s.gaps.length >= 4);
   assert.ok(s.gaps.every((g) => g.key === 'OPS-9' && g.fix));
 });
+
+test('each sign-off is listed only under its own requirement', () => {
+  const r = evaluateItem(complete);
+  assert.equal(r.checks.find((c) => c.id === 'release-approval').evidence, 'meera');
+  assert.equal(r.checks.find((c) => c.id === 'security-review').evidence, 'ravi');
+});
