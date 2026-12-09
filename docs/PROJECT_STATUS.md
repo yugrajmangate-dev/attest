@@ -20,12 +20,13 @@ Submit by Tue Dec 22 (deadline Wed Dec 23, 1:30 AM IST).
 - 2026-12-08: README, docs/VIDEO_SCRIPT.md, docs/SUBMISSION.md, docs/ci/attest-evidence.yml (GitHub Actions example, YAML and payload checked locally), LICENSE.
 - 2026-12-09: deployed to production with the entrant's OK (29 tests pass, `forge lint` clean, app version 2.0.0). `forge eligibility`: not eligible for "Runs on Atlassian" because the CI web trigger can egress data; that program is not a Codegeist bonus category, so nothing changes. PRIVACY.md written for the installation page (data stays in the customer's Jira issue properties and Confluence pages; no egress).
 
+- 2026-12-10: public repository https://github.com/yugrajmangate-dev/attest (MIT, topics set; commits under the entrant's GitHub identity). Distribution: "Sharing with anyone" for Jira and Confluence; Company "Independent developer", support contact = the repo's issues page, privacy policy = PRIVACY.md in the repo, stores personal data: No. Installation link generated (copy from the console's Distribution page).
+
 ## Open issues
-- Sharing (judges' installation link): the distribution form needs Company/Department, a support contact and a privacy policy URL, all shown publicly on the install page. Personal data declaration: No.
 - Rovo lists "Attest" twice (one per installation, Jira and Confluence; purple icon is the one tested). After the page was drafted, Rovo showed "Something went wrong" below a complete answer; nothing in `forge logs`, so it is on Rovo's side. Recheck before recording.
 - The rovo:skill is deployed but Rovo does not show skills separately yet; the agent prompt carries the same rules.
 - Forge CLI 16.0.0 on Node 26 works but is outside its supported range; 16.1.0 is available.
 
 ## Next
-1. Fill the distribution form ("Sharing with anyone", Jira + Confluence) and copy the installation link into docs/SUBMISSION.md. Video on Dec 21 (script ready).
-2. Me: fill the Devpost form from docs/SUBMISSION.md once the links exist; push the repository if the entrant wants it public.
+1. Devpost draft from docs/SUBMISSION.md (repository and installation link ready). Video on Dec 21 (script ready).
+2. Before recording: recheck the Rovo duplicate and the "Something went wrong" message.

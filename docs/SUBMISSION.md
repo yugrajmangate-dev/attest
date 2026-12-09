@@ -1,6 +1,9 @@
 # Devpost submission draft (Codegeist 2026)
 
-Fields still open: installation link (after the production deploy and sharing), YouTube link, repository link, final review by the entrant.
+Fields still open: YouTube link, final review by the entrant.
+
+- **Repository:** https://github.com/yugrajmangate-dev/attest (public, MIT)
+- **Installation link:** production, "Sharing with anyone", for Jira and Confluence (enabled 2026-12-10). Copy it with the copy icon on the developer console's Distribution page for the app.
 
 - **Project name:** Attest
 - **Tagline:** A Rovo agent that checks audit evidence for every Jira change and drafts the Confluence evidence page.
