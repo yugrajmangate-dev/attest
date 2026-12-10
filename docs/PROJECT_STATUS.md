@@ -32,3 +32,4 @@ Submit by Tue Dec 22 (deadline Wed Dec 23, 1:30 AM IST).
 2. Before recording: recheck the Rovo duplicate and the "Something went wrong" message.
 
 - 2026-12-10: Devpost draft "Attest" created and filled (overview, story, tags, repo link, additional info incl. App ID, category, Best Agents bonus, testing notes, Forge experience). Not submitted. Still open: YouTube video URL, installation link (copy from console), thumbnail/images, AI-tools answer, two survey answers, three eligibility ticks, terms tick, final submit.
+- 2026-12-10: Devpost thumbnail (3:2 cover) and gallery (cover, Jira panel on PAY-1) uploaded and saved; images in docs/media, panel screenshot in the README. Draft still open for: video, installation link, AI-tools answer, surveys, eligibility and terms ticks, final submit.
