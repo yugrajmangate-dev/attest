@@ -4,6 +4,8 @@ A Rovo agent for software teams in regulated industries: fintech, payments, heal
 
 Built on Atlassian Forge for Codegeist 2026.
 
+![The Audit evidence panel on a Jira work item: six requirements found, the security review missing, with sign-off buttons](docs/media/jira-panel.jpg)
+
 ## The problem
 
 Before an audit, someone has to prove that every production change was reviewed, tested, approved and documented. The evidence is scattered across Jira, pull requests, CI and Confluence, so teams collect it by hand weeks later, and find the gaps when it is too late to close them.
