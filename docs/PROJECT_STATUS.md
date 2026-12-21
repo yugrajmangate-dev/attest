@@ -37,3 +37,4 @@ Submit by Tue Dec 22 (deadline Wed Dec 23, 1:30 AM IST).
 - 2026-12-21: Arbiter Hacks deadline passed without a submission (no video). Codegeist submit still possible until Dec 23, 1:30 AM IST.
 - 2026-12-21: demo video made from real screenshots of the demo site with on-screen captions (no voice), 2:53: video/Attest-demo.mp4 (git-ignored; copy on Desktop). Recording changed the demo data: PAY-1 signed off (security), CI evidence payments-api#151 on PAY-5, new Confluence page 'Audit evidence: PAY 2.4.0 (2026-12-21)' in COMP. Not uploaded yet.
 - 2026-12-21: video published on YouTube (Public): https://youtu.be/Y7TPydXhl8c. Devpost draft complete (4/5 steps: installation link, AI-tools answer, surveys, eligibility ticks saved). Left: terms tick + Submit by the user.
+- 2026-12-21: SUBMITTED to Codegeist 2026 (Devpost shows Submitted). Editable until the deadline.
